@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "telegram-expense-bot"
+version = "1.0.0"
+description = "Telegram-бот для структурированного учёта расходов"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = []
+
+[project.optional-dependencies]
+telegram = ["python-telegram-bot>=21,<23"]
+google = ["gspread>=6,<7", "google-auth>=2,<3"]
+app = ["python-telegram-bot>=21,<23", "gspread>=6,<7", "google-auth>=2,<3"]
+test = ["pytest>=8,<10"]
+
+[project.scripts]
+expense-bot = "expense_bot.main:main"
+expense-bot-demo = "expense_bot.demo:main"
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/expense_bot"]
